@@ -1,187 +1,74 @@
 # Template SaaS - Adaptateur de Style d'Écriture
 
-Une application SaaS Next.js qui adapte automatiquement les styles d'écriture grâce à l'IA. Transformez vos textes pour correspondre à différents tons et contextes (formel, amical, persuasif, etc.) avec un traitement intelligent du contenu.
-
-## 🚀 Fonctionnalités
-
-- **Adaptation d'Écriture par IA** : Adaptation automatique des styles d'écriture avec les APIs OpenAI/Claude
-- **Styles d'Écriture Multiples** : Formel, amical, persuasif, neutre, urgent
-- **Plans Tarifaires Échelonnés** : Plans Gratuit, Starter et Pro avec limites d'utilisation
-- **Authentification Utilisateur** : Authentification sécurisée avec Clerk
-- **Base de Données Temps Réel** : Convex pour la gestion de données en temps réel
-- **Options d'Export** : Export PDF, Markdown et texte brut
-- **Tableau de Bord d'Utilisation** : Suivi de l'utilisation mensuelle des conversions
-- **Design Responsive** : Construit avec Tailwind CSS et Shadcn/ui
+Application SaaS Next.js qui adapte automatiquement les styles d'écriture grâce à l'IA.
 
 ## 📋 Prérequis
 
-- Node.js 18+ 
-- npm, yarn, ou pnpm
+- Node.js 18+
+- npm/yarn/pnpm
 - Git
 
-## 🛠️ Instructions d'Installation
+## 🛠️ Installation
 
-### 1. Cloner le Dépôt
-
+### 1. Cloner et installer
 ```bash
 git clone <votre-url-repo>
 cd saas_template
-```
-
-### 2. Installer les Dépendances
-
-```bash
 npm install
-# ou
-yarn install
-# ou
-pnpm install
 ```
 
-### 3. Configuration des Variables d'Environnement
-
-Copiez le fichier d'exemple et configurez vos variables :
-
+### 2. Variables d'environnement
 ```bash
 cp .env.example .env.local
 ```
 
-Modifiez `.env.local` avec vos vraies valeurs :
-
+Configurez `.env.local` :
 ```bash
-# Configuration Convex
+# Convex
 NEXT_PUBLIC_CONVEX_URL=https://votre-url-deployment-convex.convex.cloud
 
-# Authentification Clerk
-CLERK_FRONTEND_API_URL=https://votre-url-api-frontend-clerk
+# Clerk
 NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY=pk_test_votre_cle_publique_clerk
 CLERK_SECRET_KEY=sk_test_votre_cle_secrete_clerk
 
-# Intégration IA (Requis)
+# IA
 OPENAI_API_KEY=sk-votre_cle_api_openai
 ANTHROPIC_API_KEY=sk-ant-votre_cle_api_anthropic
 
-# Configuration Next.js
+# App
 NEXT_PUBLIC_APP_URL=http://localhost:3000
-
-# Environnement Développement/Production
 NODE_ENV=development
 ```
 
-### 4. Configurer la Base de Données Convex
-
-1. Installer Convex CLI globalement :
+### 3. Configuration Convex
 ```bash
 npm install -g convex
-```
-
-2. Se connecter à Convex :
-```bash
 npx convex login
-```
-
-3. Initialiser votre projet Convex :
-```bash
 npx convex dev
 ```
 
-4. Déployer vos fonctions Convex :
-```bash
-npx convex deploy
-```
+### 4. Configuration Clerk
+1. Créer compte sur [Clerk.com](https://clerk.com)
+2. Créer nouvelle application
+3. Ajouter `http://localhost:3000` aux origines autorisées
+4. Copier les clés API dans `.env.local`
 
-5. Copiez l'URL de déploiement dans votre fichier `.env.local` comme `NEXT_PUBLIC_CONVEX_URL`
+### 5. APIs IA
+- **OpenAI** : [platform.openai.com](https://platform.openai.com)
+- **Anthropic** : [console.anthropic.com](https://console.anthropic.com)
 
-### 5. Configurer l'Authentification Clerk
+### 6. Configuration Claude Code
+Personnaliser `.claude/settings.json` :
+- `YOUR_ROOT_PASSWORD_HERE` → votre mot de passe root
+- `/path/to/your/project` → chemin absolu du projet
+- `username:group` → votre utilisateur:groupe système
 
-1. Créez un compte sur [Clerk.com](https://clerk.com)
-2. Créez une nouvelle application
-3. Obtenez vos clés API depuis le Dashboard Clerk
-4. Configurez les éléments suivants dans votre Dashboard Clerk :
-   - **Origines autorisées** : Ajoutez `http://localhost:3000` pour le développement
-   - **URLs de redirection** : Configurez les URLs de redirection de connexion/inscription
-5. Ajoutez vos clés Clerk à `.env.local`
-
-### 6. Configurer les APIs IA
-
-#### Configuration OpenAI :
-1. Créez un compte sur [OpenAI](https://platform.openai.com)
-2. Générez une clé API
-3. Ajoutez-la à `.env.local` comme `OPENAI_API_KEY`
-
-#### Configuration Anthropic/Claude (Optionnel) :
-1. Créez un compte sur [Anthropic](https://console.anthropic.com)
-2. Générez une clé API
-3. Ajoutez-la à `.env.local` comme `ANTHROPIC_API_KEY`
-
-### 7. Lancer le Serveur de Développement
-
+### 7. Lancer
 ```bash
 npm run dev
-# ou
-yarn dev
-# ou
-pnpm dev
 ```
 
-Ouvrez [http://localhost:3000](http://localhost:3000) pour voir votre application.
-
-## 🏗️ Structure du Projet
-
-```
-├── app/                    # Next.js App Router
-│   ├── layout.tsx         # Layout racine
-│   ├── page.tsx           # Page d'accueil
-│   └── pricing/           # Page tarification
-├── components/            # Composants React
-├── convex/               # Fonctions base de données Convex
-│   ├── auth.config.ts    # Intégration Clerk
-│   └── messages.ts       # Schéma base de données
-├── lib/                  # Fonctions utilitaires
-├── public/              # Ressources statiques
-└── .env.example         # Template variables d'environnement
-```
-
-## 💰 Plans Tarifaires
-
-Le template inclut trois niveaux tarifaires :
-
-- **Plan Gratuit** : 5 conversions, 2 styles (formel, amical)
-- **Plan Starter** : 50 conversions/mois, export PDF
-- **Plan Pro** : 300 conversions/mois, 5 styles, styles personnalisés, traitement prioritaire
-
-Les IDs des plans sont configurés dans le fichier CLAUDE.md pour l'intégration Stripe.
-
-## 🚀 Déploiement
-
-### Déploiement Vercel (Recommandé)
-
-1. Poussez votre code sur GitHub
-2. Connectez votre dépôt à [Vercel](https://vercel.com)
-3. Configurez les variables d'environnement dans le dashboard Vercel
-4. Déployez automatiquement
-
-### Déploiement Manuel
-
-```bash
-npm run build
-npm run start
-```
-
-## 🔧 Configuration
-
-### Schéma Convex
-Le schéma de base de données est défini dans `convex/messages.ts`. Modifiez selon vos besoins spécifiques.
-
-### Authentification
-La configuration Clerk est dans `convex/auth.config.ts`. Personnalisez les fournisseurs d'authentification et paramètres.
-
-### Stylisation
-Construit avec Tailwind CSS et les composants Shadcn/ui. Fichiers de configuration :
-- `tailwind.config.js`
-- `components.json`
-
-## 📚 Dépendances Principales
+## 📚 Dépendances
 
 - **Next.js 15** : Framework React
 - **Convex** : Base de données temps réel
@@ -190,70 +77,17 @@ Construit avec Tailwind CSS et les composants Shadcn/ui. Fichiers de configurati
 - **Shadcn/ui** : Composants UI
 - **TypeScript** : Sécurité des types
 
-## 🧪 Développement
-
-### Scripts Disponibles
-
+## 🚀 Scripts
 ```bash
-npm run dev          # Démarrer serveur développement
-npm run build        # Build pour production
-npm run start        # Démarrer serveur production
-npm run lint         # Exécuter ESLint
+npm run dev          # Développement
+npm run build        # Build production
+npm run lint         # ESLint
+npx convex dev       # Convex développement
+npx convex deploy    # Déployer Convex
 ```
 
-### Ajouter de Nouvelles Fonctionnalités
-
-1. Définir le schéma de base de données dans `convex/`
-2. Créer les composants React dans `components/`
-3. Ajouter les pages dans le répertoire `app/`
-4. Styliser avec Tailwind CSS
-
-## 🔒 Sécurité
-
-- Variables d'environnement correctement configurées
-- Données sensibles exclues via `.gitignore`
-- Authentification gérée par Clerk
-- Clés API stockées de manière sécurisée
-
-## 📖 Documentation
-
-Consultez la documentation officielle :
-- [Next.js](https://nextjs.org/docs)
-- [Convex](https://docs.convex.dev)
-- [Clerk](https://clerk.com/docs)
-- [Tailwind CSS](https://tailwindcss.com/docs)
-- [Shadcn/ui](https://ui.shadcn.com)
-
-## 🐛 Dépannage
-
-### Problèmes Courants
-
-1. **Variables d'Environnement** : Assurez-vous que toutes les variables requises sont définies dans `.env.local`
-2. **Connexion Convex** : Vérifiez que `NEXT_PUBLIC_CONVEX_URL` est correct
-3. **Authentification** : Vérifiez la configuration Clerk et les clés API
-4. **Erreurs de Build** : Exécutez `npm run lint` pour vérifier les erreurs TypeScript
-
-### Obtenir de l'Aide
-
-- Consultez la page [Issues](https://github.com/votre-repo/issues)
-- Lisez la documentation officielle
-- Rejoignez les discussions communautaires
-
-## 📄 Licence
-
-Ce projet est sous licence MIT.
-
----
-
-## 🎯 Prochaines Étapes
-
-Après l'installation :
-
-1. Personnalisez l'UI/UX selon votre marque
-2. Configurez le traitement des paiements (Stripe recommandé)
-3. Mettez en place le monitoring et l'analytique
-4. Ajoutez des styles d'écriture IA supplémentaires
-5. Implémentez le suivi et les limites d'utilisation
-6. Déployez en production
-
-Bon développement ! 🚀
+## 🚀 Déploiement Vercel
+1. Push sur GitHub
+2. Connecter à [Vercel](https://vercel.com)
+3. Configurer variables d'environnement
+4. Déployer
